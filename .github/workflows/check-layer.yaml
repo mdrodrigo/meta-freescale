@@ -54,7 +54,12 @@ jobs:
           case "$oe" in
             wrynose)   bitbake=2.18 ;;
             scarthgap) bitbake=2.8 ;;
-            *)         oe=master bitbake=master tool= ;;
+            # Master is pinned to the last commits before bitbake's new
+            # layer.conf format (bitbake abcc7c451, OE-core b45a643af8),
+            # which this layer does not support yet. Unpin after migrating.
+            *)         oe=7e9debc901dc4d246c2d6da3628fda662956460d
+                       bitbake=6347a0f97b3397f75f6cc07c41a9971cd1c87df7
+                       tool= ;;
           esac
           {
             echo "oe=$oe"
