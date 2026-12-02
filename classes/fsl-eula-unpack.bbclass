@@ -130,6 +130,10 @@ FSL_EULA_FILE_MD5SUMS = "\
     ${FSL_EULA_FILE_MD5SUM_LA_OPT_NXP_SOFTWARE_LICENSE_V64.2} \
 "
 
+# The EULA shipped with this layer; recipes from other layers inherit this
+# class too, so point at it through the layer directory BitBake sets.
+FSL_EULA_FILE ?= "${LAYERDIR_meta-freescale}/EULA"
+
 # The checksum for the EULA in the layer
 FSL_EULA_FILE_MD5SUM ?= "${FSL_EULA_FILE_MD5SUM_LA_OPT_NXP_SOFTWARE_LICENSE_V64.2}"
 

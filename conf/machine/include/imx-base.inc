@@ -673,6 +673,10 @@ IMXGPU_LIBGBM_MISSING:mx8-nxp-bsp     ?= ""
 SKIP_RECIPE[kmscube]                  ?= "${IMXGPU_LIBGBM_MISSING}"
 SKIP_RECIPE[virglrenderer]            ?= "${IMXGPU_LIBGBM_MISSING}"
 
+# xdg-desktop-portal-wlr needs the gbm_bo_create_with_modifiers2() API, which
+# the i.MX GPU drivers do not implement.
+COMPATIBLE_HOST:pn-xdg-desktop-portal-wlr:imxgpu = "(null)"
+
 # Select the Vivante OpenCL implementation for the GPU cores supporting it.
 # It doesn't work with the standard headers and loader, so it provides them
 # too. imx-gpu-viv uses this to decide whether it provides OpenCL at all;
